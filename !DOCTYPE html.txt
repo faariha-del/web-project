@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Cake Garden | Premium Cake Shop</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #fff9f5;
+    color: #4b2835;
+}
+
+/* HEADER */
+
+header {
+    background: #542536;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #ffdce5;
+    margin-top: 10px;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #f5dce0;
+    padding: 18px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    text-decoration: none;
+    color: #542536;
+    font-weight: bold;
+    margin: 15px;
+}
+
+nav a:hover {
+    color: #d65b7c;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 480px;
+    background:
+    linear-gradient(rgba(40,10,20,.4), rgba(40,10,20,.4)),
+    url("https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1400");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h2 {
+    font-size: 55px;
+    font-family: Georgia, serif;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin: 20px;
+}
+
+.hero-content a {
+    display: inline-block;
+    background: #e88fa5;
+    color: white;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+/* GENERAL SECTION */
+
+section {
+    padding: 55px 7%;
+}
+
+.section-title {
+    text-align: center;
+    color: #853b55;
+    font-family: Georgia, serif;
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+
+.description {
+    text-align: center;
+    margin-top: -20px;
+    margin-bottom: 30px;
+    color: #8a6972;
+}
+
+/* CATEGORY SECTION */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.category {
+    background: #f8e5e7;
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.category:hover {
+    background: #f1cbd3;
+    transform: translateY(-5px);
+}
+
+.category h3 {
+    color: #77364d;
+    margin-top: 12px;
+}
+
+/* CAKE COLLECTION */
+
+.cake-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 28px;
+}
+
+.cake-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(80,30,40,.12);
+    transition: .3s;
+}
+
+.cake-card:hover {
+    transform: translateY(-8px);
+}
+
+.cake-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.cake-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.cake-info h3 {
+    color: #78364e;
+    margin-bottom: 10px;
+}
+
+.cake-info p {
+    color: #8b777c;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #c34e70 !important;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.order-link {
+    display: inline-block;
+    background: #79374f;
+    color: white;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 25px;
+    margin-top: 8px;
+}
+
+.order-link:hover {
+    background: #c15a7b;
+}
+
+/* SPECIAL VEGAN SECTION */
+
+.vegan {
+    background: #e9f0df;
+    text-align: center;
+}
+
+.vegan h2 {
+    color: #466344;
+    font-size: 35px;
+    font-family: Georgia, serif;
+    margin-bottom: 20px;
+}
+
+.vegan p {
+    color: #536d50;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+/* CHOCOLATE SECTION */
+
+.chocolate {
+    background: #f2e5dc;
+    text-align: center;
+}
+
+.chocolate h2 {
+    color: #60351f;
+    font-family: Georgia, serif;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.chocolate p {
+    line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+    background: #fff0f1;
+    text-align: center;
+}
+
+.contact p {
+    margin: 12px;
+    font-size: 17px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #542536;
+    color: white;
+    text-align: center;
+    padding: 35px;
+    line-height: 2;
+}
+
+footer p {
+    color: #f4dce3;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 29px;
+    }
+
+    .hero-content h2 {
+        font-size: 35px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    section {
+        padding: 40px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h1>🌸 THE CAKE GARDEN</h1>
+    <p>Freshly Baked Happiness | Made With Love ❤️</p>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#cakes">Our Cakes</a>
+    <a href="#vegan">Vegan</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h2>Life is Short,<br>Eat More Cake!</h2>
+
+        <p>Delicious flavours for your sweetest moments.</p>
+
+        <a href="#cakes">Explore Our Cakes</a>
+    </div>
+</div>
+
+<!-- CATEGORIES -->
+
+<section id="categories">
+
+    <h2 class="section-title">Explore Our Collections</h2>
+
+    <div class="categories">
+
+        <div class="category">
+            <h1>🍫</h1>
+            <h3>Chocolate Cakes</h3>
+        </div>
+
+        <div class="category">
+            <h1>🍓</h1>
+            <h3>Fruit Cakes</h3>
+        </div>
+
+        <div class="category">
+            <h1>🌱</h1>
+            <h3>Vegan Cakes</h3>
+        </div>
+
+        <div class="category">
+            <h1>🥚</h1>
+            <h3>Eggless Cakes</h3>
+        </div>
+
+        <div class="category">
+            <h1>🎂</h1>
+            <h3>Birthday Cakes</h3>
+        </div>
+
+        <div class="category">
+            <h1>🍰</h1>
+            <h3>Cheesecakes</h3>
+        </div>
+
+        <div class="category">
+            <h1>🧁</h1>
+            <h3>Cupcakes</h3>
+        </div>
+
+        <div class="category">
+            <h1>💝</h1>
+            <h3>Premium Cakes</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- CAKE COLLECTION -->
+
+<section id="cakes">
+
+<h2 class="section-title">Our Delicious Cakes 🎂</h2>
+
+<p class="description">
+    Handcrafted with love, happiness and the finest ingredients.
+</p>
+
+<div class="cake-container">
+
+    <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500">
+        <div class="cake-info">
+            <h3>Chocolate Truffle</h3>
+            <p>Rich chocolate ganache delight.</p>
+            <p class="price">₹650 / kg</p>
+            <a href="#contact" class="order-link">Order Now</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=500">
+        <div class="cake-info">
+            <h3>Black Forest</h3>
+            <p>Chocolate, cream and cherries.</p>
+            <p class="price">₹700 / kg</p>
+            <a href="#contact" class="order-link">Order Now</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=500">
+        <div class="cake-info">
+            <h3>Red Velvet</h3>
+            <p>Soft velvet sponge with cream cheese.</p>
+            <p class="price">₹850 / kg</p>
+            <a href="#contact" class="order-link">Order Now</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500">
+        <div class="cake-info">
+            <h3>Strawberry Cake</h3>
+            <p>Fresh strawberry cream goodness.</p>
+            <p class="price">₹600 / kg</p>
+            <a href="#contact" class="order-link">Order Now</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500">
+        <div class="cake-info">
+            <h3>Vanilla Delight</h3>
+            <p>Classic vanilla creamy sweetness.</p>
+            <p class="price">₹500 / kg</p>
+            <a href="#contact" class="order-link">Order Now</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500">
+        <div class="cake-info">
+            <h3>Blueberry Cheesecake</h3>
+            <p>Creamy cheesecake with blueberry topping.</p>
+            <p class="price">₹950 / kg</p>
+            <a href="#contact" class="order-link">Order Now</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500">
+        <div class="cake-info">
+            <h3>Mango Cake</h3>
+            <p>Delicious tropical mango flavour.</p>
+            <p class="price">₹750 / kg</p>
+            <a href="#contact" class="order-link">Order Now</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=500">
+        <div class="cake-info">
+            <h3>Butterscotch Cake</h3>
+            <p>Crunchy caramel and creamy layers.</p>
+            <p class="price">₹650 / kg</p>
+            <a href="#contact" class="order-link">Order Now</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500">
+        <div class="cake-info">
+            <h3>Oreo Chocolate</h3>
+            <p>Chocolate sponge with Oreo cream.</p>
+            <p class="price">₹800 / kg</p>
+            <a href="#contact" class="order-link">Order Now</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500">
+        <div class="cake-info">
+            <h3>Ferrero Rocher</h3>
+            <p>Hazelnut, chocolate and crunchy praline.</p>
+            <p class="price">₹1100 / kg</p>
+            <a href="#contact" class="order-link">Order Now</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500">
+        <div class="cake-info">
+            <h3>Chocolate Cupcakes</h3>
+            <p>Soft and fluffy chocolate treats.</p>
+            <p class="price">₹350 / box</p>
+            <a href="#contact" class="order-link">Order Now</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500">
+        <div class="cake-info">
+            <h3>Rasmalai Cake</h3>
+            <p>Indian rasmalai flavour with creamy layers.</p>
+            <p class="price">₹950 / kg</p>
+            <a href="#contact" class="order-link">Order Now</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500">
+        <div class="cake-info">
+            <h3>Gulab Jamun Cake</h3>
+            <p>A traditional Indian dessert-inspired cake.</p>
+            <p class="price">₹900 / kg</p>
+            <a href="#contact" class="order-link">Order Now</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500">
+        <div class="cake-info">
+            <h3>Eggless Pineapple</h3>
+            <p>Light pineapple cream and soft sponge.</p>
+            <p class="price">₹550 / kg</p>
+            <a href="#contact" class="order-link">Order Now</a>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- VEGAN SECTION -->
+
+<section class="vegan" id="vegan">
+
+    <h2>🌱 Vegan & Plant-Based Delights</h2>
+
+    <p>
+        Sweetness without dairy or eggs!<br>
+        Discover our special plant-based collection.
+    </p>
+
+    <br>
+
+    <h3>Vegan Chocolate Cake | Vegan Vanilla Cake</h3>
+    <h3>Vegan Brownies | Vegan Chocolate Cupcakes</h3>
+    <h3>Dark Chocolate Vegan Truffles</h3>
+
+</section>
+
+<!-- CHOCOLATE SECTION -->
+
+<section class="chocolate">
+
+    <h2>🍫 The Chocolate Paradise</h2>
+
+    <p>
+        Belgian Chocolate • Dark Chocolate • Milk Chocolate<br>
+        White Chocolate • Hazelnut Chocolate • Vegan Dark Chocolate<br>
+        Chocolate Brownies • Chocolate Truffles • Chocolate Fudge
+    </p>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2 class="section-title">Visit Our Cake Shop 💌</h2>
+
+    <p>📍 Chennai, Tamil Nadu, India</p>
+
+    <p>🎂 Fresh cakes for birthdays, weddings and celebrations.</p>
+
+    <p>💗 Made with love, baked with happiness!</p>
+
+    <p>📞 Contact: +91 XXXXX XXXXX</p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>🌸 THE CAKE GARDEN</h2>
+
+    <p>Making Every Celebration Sweeter!</p>
+
+    <p>Home | Categories | Our Cakes | Vegan | Contact</p>
+
+    <p>© 2026 The Cake Garden. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>
